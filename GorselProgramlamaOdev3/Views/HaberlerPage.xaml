@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlamaOdev3.Views.HaberlerPage"
+             Title="Haberler"
+             BackgroundColor="#121212">
+
+    <Grid RowDefinitions="Auto, *" Padding="10">
+        <ScrollView Orientation="Horizontal" Grid.Row="0" HorizontalScrollBarVisibility="Never" Margin="0,0,0,10">
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Gündem" Clicked="KategoriClicked" CommandParameter="gundem" BackgroundColor="#512BD4" TextColor="White" />
+                <Button Text="Ekonomi" Clicked="KategoriClicked" CommandParameter="ekonomi" BackgroundColor="#512BD4" TextColor="White" />
+                <Button Text="Spor" Clicked="KategoriClicked" CommandParameter="spor" BackgroundColor="#512BD4" TextColor="White" />
+                <Button Text="Teknoloji" Clicked="KategoriClicked" CommandParameter="bilim_teknoloji" BackgroundColor="#512BD4" TextColor="White" />
+                <Button Text="Güncel" Clicked="KategoriClicked" CommandParameter="guncel" BackgroundColor="#512BD4" TextColor="White" />
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <CollectionView x:Name="lstHaberler" 
+                        Grid.Row="1" 
+                        SelectionMode="Single" 
+                        SelectionChanged="OnHaberSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeShape="RoundRectangle 12" 
+                            Margin="0,5" 
+                            Padding="12" 
+                            BackgroundColor="White" 
+                            StrokeThickness="0">
+                        <Grid ColumnDefinitions="120, *" ColumnSpacing="15">
+                            <Image Grid.Column="0" 
+                                   Source="{Binding Thumbnail}" 
+                                   Aspect="AspectFill" 
+                                   HeightRequest="90" 
+                                   WidthRequest="120" />
+                            
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="5">
+                                <Label Text="{Binding Title}" 
+                                       FontAttributes="Bold" 
+                                       FontSize="15" 
+                                       TextColor="Black" 
+                                       MaxLines="2" />
+                                
+                                <Label Text="{Binding PubDate}" 
+                                       FontSize="11" 
+                                       TextColor="#444444" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

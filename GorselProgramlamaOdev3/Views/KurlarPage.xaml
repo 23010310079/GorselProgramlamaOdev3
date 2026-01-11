@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlamaOdev3.Views.KurlarPage"
+             Title="Piyasa Verileri"
+             BackgroundColor="#121212">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="🔄" Clicked="OnRefreshClicked"/>
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto, Auto, *" Padding="10">
+        <Border Grid.Row="0" StrokeShape="RoundRectangle 12" BackgroundColor="#1E272E" Padding="15" Margin="0,0,0,10">
+            <VerticalStackLayout Spacing="2">
+                <Label x:Name="lblDate" Text="Veriler Yükleniyor..." TextColor="White" FontSize="16" FontAttributes="Bold" HorizontalOptions="Center"/>
+                <Label Text="TCMB Güncel Veriler" TextColor="#FFC312" FontSize="11" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*, *, *" Padding="10" BackgroundColor="#1E1E1E">
+            <Label Grid.Column="0" Text="DÖVİZ / BİRİM" TextColor="Gray" FontSize="11" FontAttributes="Bold" />
+            <Label Grid.Column="1" Text="ALIŞ" TextColor="Gray" FontSize="11" FontAttributes="Bold" HorizontalOptions="Center" />
+            <Label Grid.Column="2" Text="SATIŞ / FARK" TextColor="Gray" FontSize="11" FontAttributes="Bold" HorizontalOptions="End" />
+        </Grid>
+
+        <CollectionView x:Name="lstKurlar" Grid.Row="2">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeShape="RoundRectangle 10" Margin="0,5" Padding="12" BackgroundColor="White">
+                        <Grid ColumnDefinitions="*, *, *">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding Isim}" TextColor="Black" FontAttributes="Bold" FontSize="14" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding Alis}" TextColor="DarkBlue" FontAttributes="Bold" VerticalOptions="Center" HorizontalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="2" HorizontalOptions="End">
+                                <Label Text="{Binding Satis}" TextColor="Black" FontAttributes="Bold" HorizontalOptions="End" />
+                                <Label Text="{Binding Fark}" TextColor="Black" FontSize="11" HorizontalOptions="End" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <ActivityIndicator x:Name="loadingIndicator"
+                           Grid.Row="2"
+                           IsRunning="False" 
+                           IsVisible="False"
+                           VerticalOptions="Center" 
+                           HorizontalOptions="Center"
+                           Color="#FFC312" 
+                           HeightRequest="60" 
+                           WidthRequest="60" />
+    </Grid>
+</ContentPage>

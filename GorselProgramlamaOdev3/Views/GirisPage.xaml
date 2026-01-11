@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlamaOdev3.Views.GirisPage"
+             Title="Giriş">
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="15" HorizontalOptions="Center">
+
+            <Label Text="Görsel Programlama Ödev-3" FontSize="32" FontAttributes="Bold" HorizontalOptions="Center" />
+
+            <Image Source="vesikalik.png" 
+                   HeightRequest="200" 
+                   WidthRequest="200" 
+                   Aspect="AspectFill" />
+
+            <Label Text="HAVVA YALÇIN" FontSize="24" HorizontalOptions="Center" />
+            <Label Text="23010310079" FontSize="20" HorizontalOptions="Center" />
+            <Label Text="Bartın Üniversitesi Bilgisayar Mühendisliği Bölümü" HorizontalTextAlignment="Center" />
+
+            <Frame BackgroundColor="White" Padding="15" CornerRadius="10" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Entry x:Name="entEmail" 
+                           Placeholder="E-posta Adresi" 
+                           Keyboard="Email" 
+                           TextColor="Black" />
+
+                    <Entry x:Name="entSifre" 
+                           Placeholder="Şifre" 
+                           IsPassword="True" 
+                           TextColor="Black" />
+
+                    <Button Text="Oturum Aç" 
+                            Clicked="OturumAc_Clicked" 
+                            BackgroundColor="#512bd4" 
+                            TextColor="White" />
+
+                    <Button Text="Hesabım Yok, Kaydol" 
+                            Clicked="Kaydol_Clicked" 
+                            BackgroundColor="Transparent" 
+                            TextColor="#512bd4" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
